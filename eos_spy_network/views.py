@@ -323,8 +323,11 @@ def _log_rows(config, finding_rows: dict) -> list:
             return row["contact"]
         if kind == MEMBERSHIP:
             return row["group"]
-        if kind in (CORP_CHANGES, OWNER_CHANGES):
+        if kind == CORP_CHANGES:
             return f"{row['character']}: {row['count']}"
+        if kind == OWNER_CHANGES:
+            # the earlier owners, as the cleared findings of the Corporation page name them
+            return f"{row['character']}: {', '.join(sorted({item[2] for item in row['items']}, key=str.lower))}"
         return f"{row['character']} – {row['counterpart']}"
 
     findings_by_key = {
@@ -935,6 +938,8 @@ def settings(request):
         "eos_spy_network/settings.html",
         {
             "form": form,
+            # the tab titles: the markers' own names, not a copy that could drift
+            "labels": LABELS,
             "rows": rows,
             "kills": _kill_rows(config) if reviewer else [],
             "contacts": _finding_rows(config, CONTACTS) if reviewer else [],

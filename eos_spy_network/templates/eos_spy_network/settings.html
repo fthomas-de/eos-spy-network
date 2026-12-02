@@ -40,7 +40,7 @@
                         data-bs-toggle="tab" data-bs-target="#eos-spy-network-settings-kills"
                         aria-controls="eos-spy-network-settings-kills"
                         aria-selected="{% if tab == 'kills' %}true{% else %}false{% endif %}">
-                    {% translate "Blue kills" %}
+                    {{ labels.blue_kills }}
                 </button>
             </li>
             <li class="nav-item" role="presentation">
@@ -48,7 +48,7 @@
                         data-bs-toggle="tab" data-bs-target="#eos-spy-network-settings-membership"
                         aria-controls="eos-spy-network-settings-membership"
                         aria-selected="{% if tab == 'membership' %}true{% else %}false{% endif %}">
-                    {% translate "Hostile membership" %}
+                    {{ labels.membership }}
                 </button>
             </li>
             <li class="nav-item" role="presentation">
@@ -56,7 +56,7 @@
                         data-bs-toggle="tab" data-bs-target="#eos-spy-network-settings-corp_changes"
                         aria-controls="eos-spy-network-settings-corp_changes"
                         aria-selected="{% if tab == 'corp_changes' %}true{% else %}false{% endif %}">
-                    {% translate "Frequent Corporation changes" %}
+                    {{ labels.corp_changes }}
                 </button>
             </li>
             <li class="nav-item" role="presentation">
@@ -64,7 +64,7 @@
                         data-bs-toggle="tab" data-bs-target="#eos-spy-network-settings-owner_changes"
                         aria-controls="eos-spy-network-settings-owner_changes"
                         aria-selected="{% if tab == 'owner_changes' %}true{% else %}false{% endif %}">
-                    {% translate "Owner changes" %}
+                    {{ labels.owner_changes }}
                 </button>
             </li>
             <li class="nav-item" role="presentation">
@@ -72,7 +72,7 @@
                         data-bs-toggle="tab" data-bs-target="#eos-spy-network-settings-contacts"
                         aria-controls="eos-spy-network-settings-contacts"
                         aria-selected="{% if tab == 'contacts' %}true{% else %}false{% endif %}">
-                    {% translate "Friendly to hostiles" %}
+                    {{ labels.contacts }}
                 </button>
             </li>
             <li class="nav-item" role="presentation">
@@ -80,7 +80,7 @@
                         data-bs-toggle="tab" data-bs-target="#eos-spy-network-settings-mails"
                         aria-controls="eos-spy-network-settings-mails"
                         aria-selected="{% if tab == 'mails' %}true{% else %}false{% endif %}">
-                    {% translate "Mails with hostiles" %}
+                    {{ labels.mails }}
                 </button>
             </li>
             <li class="nav-item" role="presentation">
@@ -88,7 +88,7 @@
                         data-bs-toggle="tab" data-bs-target="#eos-spy-network-settings-wallet"
                         aria-controls="eos-spy-network-settings-wallet"
                         aria-selected="{% if tab == 'wallet' %}true{% else %}false{% endif %}">
-                    {% translate "ISK with hostiles" %}
+                    {{ labels.wallet }}
                 </button>
             </li>
             <li class="nav-item" role="presentation">
@@ -96,7 +96,7 @@
                         data-bs-toggle="tab" data-bs-target="#eos-spy-network-settings-contracts"
                         aria-controls="eos-spy-network-settings-contracts"
                         aria-selected="{% if tab == 'contracts' %}true{% else %}false{% endif %}">
-                    {% translate "Contracts with hostiles" %}
+                    {{ labels.contracts }}
                 </button>
             </li>
             {% endif %}
@@ -126,16 +126,16 @@
                 <div class="card mb-3">
                     <div class="card-header"><h5 class="mb-0">{% translate "Markers" %}</h5></div>
                     <div class="card-body">
-                        <h6 class="border-bottom pb-1">{% translate "Blue kills" %}</h6>
+                        <h6 class="border-bottom pb-1">{{ labels.blue_kills }}</h6>
                         {% bootstrap_field form.blue_from %}
                         {% bootstrap_field form.min_kill_value %}
                         {% bootstrap_field form.ignored_ships %}
                         {% bootstrap_field form.note_presets %}
-                        <h6 class="border-bottom pb-1 mt-4">{% translate "Capital in contract" %}</h6>
+                        <h6 class="border-bottom pb-1 mt-4">{{ labels.capital_contracts }}</h6>
                         {% bootstrap_field form.capital_ship_groups %}
-                        <h6 class="border-bottom pb-1 mt-4">{% translate "Frequent Corporation changes" %}</h6>
+                        <h6 class="border-bottom pb-1 mt-4">{{ labels.corp_changes }}</h6>
                         {% bootstrap_field form.corp_changes_per_year %}
-                        <h6 class="border-bottom pb-1 mt-4">{% translate "Friendly to hostiles" %}</h6>
+                        <h6 class="border-bottom pb-1 mt-4">{{ labels.contacts }}</h6>
                         {% bootstrap_field form.ignored_contact_characters %}
                     </div>
                 </div>

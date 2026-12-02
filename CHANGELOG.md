@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-02
+
+### Changed
+
+- The log names the earlier owners of an *Owner changes* finding, as the
+  cleared findings on the Corporation page do; it showed only their number.
+- The marker tabs and headings of the settings take the markers' own names,
+  so they can no longer drift from the badges. No migration, no
+  `collectstatic`, no recalculation.
+
 ## [0.1.10] - 2026-11-27
 
 ### Changed

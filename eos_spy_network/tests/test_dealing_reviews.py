@@ -619,4 +619,4 @@ class TestOwnerChanges(OwnerTestCase):
         self.client.force_login(make_user("admin", MANAGE_SETTINGS, VIEW_SUSPECTS))
         self.post(cleared="1")
 
-        self.assertContains(self.client.get(reverse("eos_spy_network:log")), f"Char {self.ALT}: 1")
+        self.assertContains(self.client.get(reverse("eos_spy_network:log")), f"Char {self.ALT}: seller main")
