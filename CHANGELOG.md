@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-02
+
+### Changed
+
+- The Network graph's payment and trading lines show the ISK moved next to
+  their payments ("3 · 1.25b ISK"), the tooltip too; the amount stood only in
+  the table under the graph. Read from the stored snapshot, no recalculation.
+- The membership lines between a partner, its Corporation and its Alliance
+  lose their arrowheads: they mark belonging, not a direction. The main ->
+  alt line keeps its arrow.
+
 ## [0.1.11] - 2026-12-02
 
 ### Changed

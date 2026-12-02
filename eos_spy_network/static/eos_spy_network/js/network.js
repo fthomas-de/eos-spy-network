@@ -3,10 +3,10 @@
  *
  * Each account's card is followed in its body by the json_script of its graph:
  * {nodes: [{id, label, group, level, standing?, sources?, affiliation?}],
- *  edges: [{from, to, kind, payments?, trades?, contracts?, direction?, first?, last?}]}.
+ *  edges: [{from, to, kind, payments?, trades?, contracts?, isk?, direction?, first?, last?}]}.
  * A line between an own character and a partner gets arrowheads from its
- * direction ("o" the own character gave, "i" it received); the others point
- * from -> to.
+ * direction ("o" the own character gave, "i" it received); a main -> alt line
+ * points to the alt, a membership line has none.
  * Levels are the columns left to right: main, alts, partners, their
  * Corporations, their Alliances - so a hostile Corporation shows as the
  * reason at the end of the chain; a group behind the reason is left out and
@@ -141,16 +141,23 @@ document.addEventListener("DOMContentLoaded", () => {
         return best;
     };
 
+    // 1250000000 -> "1.25b", as EVE writes ISK
+    const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 2 });
+
     const period = (first, last) => (first === last ? first : `${first} – ${last}`);
 
     const edge = (raw) => {
         const shown = { from: raw.from, to: raw.to, color: { color: edgeColours[raw.kind] } };
         if (raw.kind === "payment" || raw.kind === "trading" || raw.kind === "contract") {
-            // a contract line is labelled with its contracts, the others with their payments
+            // a contract line is labelled with its contracts, the others with their payments and their ISK
             const count = raw.kind === "contract" ? raw.contracts : raw.payments;
-            shown.label = String(count);
+            const isk = `${compact.format(raw.isk).toLowerCase()} ISK`;
+            shown.label = raw.kind === "contract" ? String(count) : `${count} · ${isk}`;
             shown.width = raw.trades ? 3 : 1 + Math.min(count, 5) / 2;
             shown.title = `${text("payments", "Payments")}: ${raw.payments} · ${text("trades", "Player trading")}: ${raw.trades}`;
+            if (raw.payments) {
+                shown.title += ` · ${isk}`;
+            }
             if (raw.contracts) {
                 shown.title += ` · ${text("contracts", "Private contract")}: ${raw.contracts}`;
             }
@@ -161,10 +168,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const direction = raw.direction || "";
             shown.arrows = { to: direction.includes("o"), from: direction.includes("i") };
         } else {
-            // account and membership lines carry no ISK: thin and dashed, pointing to the alt / the group
+            // account and membership lines carry no ISK: thin and dashed; only the account line points (to the alt),
+            // the partner - Corporation - Alliance chain reads left to right without heads
             shown.dashes = true;
             shown.width = 1;
-            shown.arrows = { to: true };
+            shown.arrows = { to: raw.kind === "account" };
         }
         return shown;
     };

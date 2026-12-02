@@ -391,6 +391,16 @@ class TestSnapshot(NetworkTestCase):
             sorted(edge["kind"] for edge in graph["edges"]), ["account", "payment", "trading"]
         )
 
+    def test_should_hand_the_isk_of_a_link_to_its_edge(self):
+        self.make_hostile(OUTSIDER)
+        self.pay(self.main, OUTSIDER, amount=100)
+        self.pay(self.main, OUTSIDER, amount=250)
+
+        (account,) = self.stored_accounts()
+
+        (edge,) = [edge for edge in account.graph()["edges"] if edge["kind"] == "payment"]
+        self.assertEqual(edge["isk"], 350)
+
     def test_should_store_the_metrics(self):
         self.pay(self.main, OUTSIDER)
 

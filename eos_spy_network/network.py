@@ -290,6 +290,7 @@ class Connections:
                 "payments": link.payments,
                 "trades": link.trades,
                 "contracts": link.contracts,
+                "isk": link.isk,
                 "direction": link.direction,
                 "first": link.first,
                 "last": link.last,
