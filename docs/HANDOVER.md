@@ -11,11 +11,13 @@ one section), not at session start.
 
 ## State
 
-- Version: `0.1.11`, 2026-12-02 (tag `v0.1.11`): the settings' marker tabs
-  and headings read `markers.LABELS` (every marker name now comes from that
-  one place), and the log names the earlier owners of an *Owner changes*
-  finding instead of their number.
+- Version: `0.1.12`, 2026-12-02 (tag `v0.1.12`): the Network graph's
+  payment and trading lines read "3 · 1.25b ISK" (edge field `isk`, from the
+  stored links), and the membership lines partner - Corporation - Alliance
+  have no arrowheads; main -> alt keeps its arrow.
 - Possibly not deployed yet (the user deploys every release right away):
+  - `0.1.12`: `collectstatic` (`network.js`), no migration, no
+    recalculation.
   - `0.1.11`, `0.1.10` (Highlights tiles sorted), `0.1.9` (Payments row on
     the Corporation tile): no migration, no `collectstatic`, no
     recalculation.
@@ -43,7 +45,9 @@ one section), not at session start.
 - Not seen in a browser (SSO, and `aa_dev` lacks the data): the info
   button's popover (`items.js`, scrolls when long), the folded *Cleared*
   rows and the day rows of the new case tables, and the *Owner changes* case
-  table and settings tab. Only rendered in tests.
+  table and settings tab. Only rendered in tests. The ISK labels and the
+  arrowless membership lines of the graph were seen on the static test page
+  only.
 - Possible next steps the user may want:
   - A filter, should the folded *Cleared* lists grow too long (user's word).
   - Capital: structure names (need a token with docking rights); a contract
